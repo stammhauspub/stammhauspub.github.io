@@ -23,8 +23,8 @@ fetch('https://script.google.com/macros/s/AKfycbxeidgTI_xPhbrBp2pAlgO0bFWjYilPLF
  var L=(d&&d.noites)||[];if(d&&d.politica){var P=d.politica,m0=function(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))};document.getElementById('pcv').textContent='Couvert '+m0(P.couvert);document.getElementById('pcs').textContent='ou consuma '+m0(P.consumacao)+' por pessoa'}if(!L.length){msg.textContent='Programação em breve.';return}
  var M=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
  el.innerHTML=L.map(function(n){var p=String(n.iso||'').split('-'),sem=String(n.label||'').split(',')[0].replace('-feira',''),a=String(n.atracao||'').split(' · ');
-  return'<div class="day"><div class="d"><b>'+esc(p[2])+'</b><span>'+esc(sem)+'<br>'+esc(M[+p[1]]||'')+'</span></div><div class="a"><span>'+esc(a[0]||'A confirmar')+'</span>'+(n.show?'<em>Início '+esc(hh(n.show))+'</em>':'')+'</div><div class="s">'+esc(a.slice(1).join(' · '))+'</div>'+chip(n)+'</div>'}).join('')
-}).catch(function(){msg.innerHTML='Não foi possível carregar a programação agora. <a href="/reservas/">Ver noites e reservar</a>.'})})();
+  return'<div class="day"><div class="d"><div class="l"><b>'+esc(p[2])+'</b><span>'+esc(sem)+'<br>'+esc(M[+p[1]]||'')+'</span></div><div class="h">Abertura <b>18h</b>'+(n.show?'<br>Show <b>'+esc(hh(n.show))+'</b>':'')+'</div></div><div class="a">'+esc(a[0]||'A confirmar')+'</div>'+chip(n)+'</div>'}).join('')
+;[].forEach.call(el.querySelectorAll('.ch'),function(c){var f=13;while(c.scrollWidth>c.clientWidth&&f>8){f-=.5;c.style.fontSize=f+'px'}})}).catch(function(){msg.innerHTML='Não foi possível carregar a programação agora. <a href="/reservas/">Ver noites e reservar</a>.'})})();
 </script>
 <footer><div class="wrap"><div class="ft">
 <div><img src="/assets/site/logo-padrao.png" alt="Das Stammhaus Pub"><p class="mut">Um pub europeu no coração de Canoinhas - SC</p><p style="font-style:italic;font-family:'Playfair Display',serif;color:#d9a62e">O que é bom resiste ao tempo.</p></div>
